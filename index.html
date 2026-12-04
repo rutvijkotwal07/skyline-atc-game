@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKYLINE ATC – Airport Runway Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home-screen" class="screen active">
+      <canvas id="home-canvas"></canvas>
+
+      <header class="home-top">
+        <div class="pill-badge">✈️ AIR TRAFFIC CONTROL</div>
+        <button id="home-sound-btn" class="pill-btn">🔊 SFX: ON</button>
+      </header>
+
+      <main class="home-card">
+        <div class="tower-tag">CONTROL TOWER READY</div>
+        <h1 class="game-title">SKYLINE ATC</h1>
+        <p class="game-sub">AIRPORT RUNWAY COMMANDER</p>
+
+        <div class="home-btns">
+          <button id="btn-play" class="btn-3d btn-emerald btn-lg">▶ START SHIFT</button>
+          <button id="btn-how" class="btn-3d btn-sky">❓ HOW TO PLAY</button>
+        </div>
+
+        <p class="best-score">HIGH SCORE: <span id="home-best">0</span></p>
+      </main>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="game-screen" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <button id="btn-home" class="hud-btn">🏠 Home</button>
+          <button id="btn-pause" class="hud-btn">⏸ Pause</button>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-box">
+            <span class="lbl">SCORE</span>
+            <span id="hud-score" class="val text-gold">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="lbl">WAVE</span>
+            <span id="hud-wave" class="val text-sky">1</span>
+          </div>
+          <div class="stat-box">
+            <span class="lbl">TRAFFIC</span>
+            <span id="hud-handled" class="val">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="lbl">SAFETY</span>
+            <span id="hud-lives" class="val">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="game-sound-btn" class="hud-btn">🔊</button>
+          <button id="btn-game-how" class="hud-btn">❓</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="game-canvas"></canvas>
+        <div id="alert-banner" class="alert-banner hidden"></div>
+      </main>
+
+      <footer class="control-deck">
+        <div class="selected-info">
+          <span class="sel-label">SELECTED:</span>
+          <span id="selected-plane-text" class="sel-value">Click any plane to command</span>
+        </div>
+
+        <div class="deck-buttons">
+          <button id="btn-land-09l" class="btn-3d btn-sky" disabled>🛬 LAND 09L (Short)</button>
+          <button id="btn-land-09r" class="btn-3d btn-emerald" disabled>🛬 LAND 09R (Heavy)</button>
+          <button id="btn-takeoff" class="btn-3d btn-amber" disabled>🛫 CLEAR TAKEOFF</button>
+          <button id="btn-go-around" class="btn-3d btn-slate" disabled>🔄 HOLD / DELAY</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-how" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>✈️ HOW TO CONTROL THE RUNWAY</h2>
+          <button class="modal-x" data-close="modal-how">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="rule-item"><strong>1. Select a Plane:</strong> Click any approaching or waiting aircraft (auto-selects the most urgent if none is picked).</div>
+          <div class="rule-item"><strong>2. Match the Runway:</strong>
+            <ul>
+              <li><strong>09L (Short Runway):</strong> Light Props &amp; Regional Jets only.</li>
+              <li><strong>09R (Heavy Runway):</strong> All aircraft, including <strong>Jumbo 747s</strong> &amp; <strong>Cargo</strong>!</li>
+            </ul>
+          </div>
+          <div class="rule-item"><strong>3. Clear Departures:</strong> Planes waiting at the yellow taxiway hold line need <strong>CLEAR TAKEOFF</strong> onto an empty runway.</div>
+          <div class="rule-item"><strong>4. Avoid Collisions &amp; Fuel Outs:</strong> Never send a plane onto an occupied runway, and land low-fuel planes before their bar runs out!</div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn-3d btn-emerald" data-close="modal-how">ROGER THAT!</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-gameover" class="modal-overlay hidden">
+      <div class="modal-card center">
+        <div class="modal-head">
+          <h2>🚨 SHIFT ENDED</h2>
+        </div>
+        <div class="modal-body">
+          <p id="go-reason" class="go-reason"></p>
+          <div class="go-stats">
+            <div class="go-box"><span>Final Score</span><strong id="go-score">0</strong></div>
+            <div class="go-box"><span>Planes Handled</span><strong id="go-handled">0</strong></div>
+            <div class="go-box"><span>Wave Reached</span><strong id="go-wave">1</strong></div>
+          </div>
+        </div>
+        <div class="modal-foot center">
+          <button id="btn-retry" class="btn-3d btn-emerald">🔄 NEW SHIFT</button>
+          <button id="btn-go-home" class="btn-3d btn-slate">🏠 HOME</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
